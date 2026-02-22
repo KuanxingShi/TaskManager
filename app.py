@@ -1,4 +1,6 @@
 """TaskManager Web - Flask 后端"""
+# [AI] 2026-02-22 kxshi: 热修复版本，添加版本信息和改进错误处理
+__version__ = "1.0.1-hotfix"
 
 from datetime import date
 
@@ -57,8 +59,13 @@ def index():
 
 @app.route("/api/daily")
 def daily_list():
-    d = request.args.get("date", date.today().isoformat())
-    target = date.fromisoformat(d)
+    # [AI] 2026-02-22 kxshi: 添加日期格式错误处理
+    try:
+        d = request.args.get("date", date.today().isoformat())
+        target = date.fromisoformat(d)
+    except ValueError as e:
+        return jsonify({"error": f"无效的日期格式: {d}"}), 400
+
     mgr = DailyManager(target)
     tasks = [_task_dict(t) for t in mgr.list_tasks()]
     # 遗留任务
