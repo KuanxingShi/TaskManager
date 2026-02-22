@@ -1,0 +1,64 @@
+# [AI] 2026-02-22 kxshi: Spring Boot 3.4 应用配置
+spring:
+  application:
+    name: taskmanager-springboot
+
+  # 数据源配置
+  datasource:
+    url: jdbc:h2:file:./database/taskmanager;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # H2 控制台 (开发环境)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Jackson 配置
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Shanghai
+
+# 服务器配置
+server:
+  port: 5001
+  servlet:
+    context-path: /
+
+# 任务管理系统配置
+taskmanager:
+  # 数据目录
+  data-dir: ${TASKMANAGER_DIR:./data}
+
+  # 遗留任务配置
+  carryover:
+    daily-lookback-days: 30
+    weekly-lookback-weeks: 4
+
+  # Markdown 导出配置
+  markdown:
+    export-enabled: true
+    daily-cron: "0 0 2 * * ?"      # 每日凌晨2点
+    weekly-cron: "0 0 3 ? * MON"   # 每周一凌晨3点
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.taskmanager: DEBUG
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
