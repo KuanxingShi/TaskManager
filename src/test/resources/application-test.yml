@@ -1,0 +1,29 @@
+# [AI] 2026-02-22 kxshi: 测试环境配置
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+taskmanager:
+  data-dir: ./test-data
+  carryover:
+    daily-lookback-days: 30
+    weekly-lookback-weeks: 4
+  markdown:
+    export-enabled: false  # 测试时禁用定时任务
+
+logging:
+  level:
+    root: WARN
+    com.taskmanager: INFO
